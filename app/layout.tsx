@@ -6,7 +6,7 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://mertensiaos.github.io'),
   title: { default: 'MertensiaOS', template: '%s · MertensiaOS' },
-  description: 'A Fedora bootc desktop with GNOME, encrypted homes, and automatic boot recovery.',
+  description: 'An immutable Linux desktop with GNOME, bootc system updates, Flathub apps, and individually encrypted homes.',
   icons: { icon: '/project/soft-bloom-purple.svg' },
 };
 

@@ -1,7 +1,9 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { repository } from './project';
 
 export const layoutOptions: BaseLayoutProps = {
+  slots: { themeSwitch: ThemeToggle },
   nav: {
     title: (
       <span className="brand">
