@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.source/
+.os/
+out/
+content/
+public/project/
+next-env.d.ts
+*.tsbuildinfo

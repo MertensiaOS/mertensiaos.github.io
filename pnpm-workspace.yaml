@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - fumadocs-core@16.19.8
+  - fumadocs-ui@16.19.8
+allowBuilds:
+  esbuild: true
