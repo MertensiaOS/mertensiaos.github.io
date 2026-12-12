@@ -19,7 +19,7 @@ import { source } from '@/lib/source';
 const features = [
   {
     title: 'GNOME or KDE Plasma',
-    detail: 'Both desktops include Brave Origin and GNOME Software for Flathub apps. Review new permissions before an app update installs.',
+    detail: 'Both desktops include Brave Origin. Install Flathub apps and review new permissions in Discover on Plasma or Software on GNOME.',
     icon: Monitor,
   },
   {
