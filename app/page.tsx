@@ -18,8 +18,8 @@ import { source } from '@/lib/source';
 
 const features = [
   {
-    title: 'A familiar GNOME desktop',
-    detail: 'Browse with Brave Origin and find Flatpak apps from Flathub in GNOME Software. If an app update asks for new permissions, you can review them first.',
+    title: 'GNOME or KDE Plasma',
+    detail: 'Both desktops include Brave Origin. Install Flathub apps and review new permissions in Discover on Plasma or Software on GNOME.',
     icon: Monitor,
   },
   {
@@ -83,7 +83,7 @@ export default function Home() {
             <div className="hero-copy">
               <h1 id="hero-title">An immutable <em>Linux desktop.</em></h1>
               <p className="hero-description">
-                MertensiaOS is an open-source GNOME desktop built on bootc. The
+                MertensiaOS brings GNOME and KDE Plasma to a shared bootc base. The
                 read-only base updates as a single system image when you restart.
               </p>
               <div className="hero-actions">
@@ -139,13 +139,13 @@ export default function Home() {
             <div>
               <h2 id="trying-title">Try MertensiaOS</h2>
               <p>
-                Build a development image to try the desktop in a virtual machine.
+                Build a GNOME or KDE Plasma development ISO to try in a virtual machine. Both use the same installer and first-boot setup.
                 For a full installation, use a dedicated disk. The installer erases the entire disk you select.
               </p>
               <div className="try-actions">
                 {building && (
                   <Link href={building.url} className="text-link">
-                    <Download aria-hidden="true" size={18} /> Build a test image
+                    <Download aria-hidden="true" size={18} /> Build a desktop ISO
                   </Link>
                 )}
                 {installation && <Link href={installation.url} className="text-link">Read the installation guide</Link>}
