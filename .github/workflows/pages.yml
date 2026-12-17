@@ -42,6 +42,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - run: python3 scripts/check-site.py
       - name: Record OS source revision
         run: |
           printf 'OS source commit: `%s`\n' "$(git -C .os rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

@@ -20,7 +20,7 @@ const sections = [
   ['Get help', 'recovery'],
   ['Contributor reference', 'building', 'testing', 'architecture', 'releases',
     'update-reference', 'boot-health', 'brave', 'plymouth'],
-  ['Build notes', 'build-performance', 'chunkah'],
+  ['Source and notices', 'release-sources', 'brave-sources'],
 ];
 
 const branding = [
@@ -60,6 +60,8 @@ function rewriteLink(url, file) {
 await rm(output, { recursive: true, force: true });
 await Promise.all([mkdir(output, { recursive: true }), mkdir(assets, { recursive: true })]);
 
+let discord;
+let requirements;
 for (const [file, slug] of slugs) {
   const tree = markdown.parse(await readFile(path.join(os, file), 'utf8'));
   const [heading] = tree.children;
@@ -69,7 +71,19 @@ for (const [file, slug] of slugs) {
 
   const title = markdown.stringify(heading).replace(/^# /, '').trim();
   tree.children.shift();
+  if (slug === 'installation') {
+    const table = tree.children.find((node) => node.type === 'table' &&
+      node.children[0].children[0].children[0]?.value === 'Component');
+    requirements = table?.children.slice(1).map((row) => row.children.map((cell) => {
+      const parts = [];
+      visit(cell, ['text', 'inlineCode'], (node) => parts.push(node.value));
+      return parts.join('');
+    }));
+  }
   visit(tree, ['link', 'definition'], (node) => {
+    if (slug === 'index' && node.url.startsWith('https://discord.gg/')) {
+      discord = node.url;
+    }
     node.url = rewriteLink(node.url, file);
   });
   await writeFile(
@@ -78,10 +92,19 @@ for (const [file, slug] of slugs) {
   );
 }
 
+const components = ['Processor', 'Firmware', 'Security module', 'Memory', 'Target disk'];
+if (!components.every((name) => requirements?.some(([label]) => label === name)) ||
+    requirements.some((row) => row.length !== 2 || row.some((cell) => !cell))) {
+  throw new Error('Check the hardware requirements table in docs/installation.md');
+}
+await writeFile(path.join(root, 'content/project.json'), JSON.stringify({ discord: discord ?? null, requirements }));
+
 const available = new Set(slugs.values());
 const pages = sections.flatMap(([label, ...entries]) => {
-  const present = entries.filter((entry) => available.has(entry));
-  return present.length > 0 ? [`---${label}---`, ...present] : [];
+  for (const entry of entries) {
+    if (!available.has(entry)) throw new Error(`Missing guide "${entry}". Review the navigation and homepage links.`);
+  }
+  return [`---${label}---`, ...entries];
 });
 await writeFile(path.join(output, 'meta.json'), JSON.stringify({ pages: [...pages, '...'] }, null, 2));
 await Promise.all(branding.map((asset) => copyFile(

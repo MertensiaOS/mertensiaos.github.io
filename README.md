@@ -37,3 +37,17 @@ source. The Pages workflow builds website PRs and deploys from the website's
 `main` branch. It also checks out the OS repository's `main` on an hourly
 schedule and supports manual runs for immediate publication. Each run records
 the OS revision it used. The organization site is served at the domain root.
+
+## Check the published content
+
+After `pnpm build`, run `python3 scripts/check-site.py` with the same
+`MERTENSIA_OS_PATH`. Pages CI checks local pages, anchors, images and GitHub
+file links against the OS checkout. It does not contact third-party sites.
+The importer reads the Discord invite from the docs index and the hardware
+table from the installation guide. If a required guide or hardware row is
+renamed, review the homepage and update `scripts/prepare-content.mjs`.
+
+The screenshots in `public/screenshots/` are development captures. GNOME
+comes from a headless session in the MertensiaOS GNOME image. The Plasma
+launcher and installer come from VM tests. Mertensia System uses the project's
+preview with simulated update data. Refresh these captures when the UI changes.
