@@ -29,6 +29,9 @@ routes. Each guide links back to its source on GitHub for edits.
 
 Edit the landing page and presentation here. The importer also reuses the
 OS project's Quiet Bloom artwork and Figtree font, including its license.
+The homepage headline pairs Figtree with Newsreader from Fontsource.
+Edit `scripts/landscape.mjs` to change the SVG landscape. The importer renders
+the light and dark versions into `public/project/` at startup and build time.
 
 ## Publish
 

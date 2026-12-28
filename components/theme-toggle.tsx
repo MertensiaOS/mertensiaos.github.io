@@ -10,7 +10,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     <button
       type="button"
       aria-label="Toggle Theme"
-      className={`theme-toggle inline-flex shrink-0 items-center rounded-full border p-1 ${className}`}
+      className={`theme-toggle ${className}`}
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
       <Sun className="theme-toggle-light" aria-hidden="true" />
