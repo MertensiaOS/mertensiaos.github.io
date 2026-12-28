@@ -10,6 +10,7 @@
     "build": "node scripts/prepare-content.mjs && next build"
   },
   "dependencies": {
+    "@fontsource/newsreader": "^6.0.0",
     "fumadocs-core": "16.19.8",
     "fumadocs-mdx": "15.6.4",
     "fumadocs-ui": "16.19.8",

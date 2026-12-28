@@ -1,45 +1,32 @@
 import {
-  AppWindow,
-  BookOpen,
-  CircleHelp,
-  CodeXml,
-  Hammer,
-  Globe,
-  Layers,
-  LockKeyhole,
-  Monitor,
-  TriangleAlert,
+  ArrowRight, BookOpen, ChevronRight, CircleHelp, CodeXml, Globe, Hammer,
+  Layers, LockKeyhole, Monitor, RefreshCw, ShieldCheck,
 } from 'lucide-react';
 import Link from 'next/link';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
-import { layoutOptions } from '@/lib/layout';
+import { Screenshots } from '@/components/screenshots';
+import { SiteHeader } from '@/components/site-header';
 import { discord, requirements } from '@/content/project.json';
 import { repository } from '@/lib/project';
 import { source } from '@/lib/source';
+import '@fontsource/newsreader/latin-500-italic.css';
+import './home.css';
 
 const features = [
   {
-    title: 'GNOME or KDE Plasma',
-    detail: 'Both editions include Brave Origin. Install Flatpak apps from Flathub with Software on GNOME or Discover on Plasma.',
+    title: 'Private by default',
+    detail: 'Your password unlocks your home folder. Each account’s files are encrypted separately.',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Reliable updates',
+    detail: 'You choose when to restart for signed updates. If a boot fails, the system can roll back.',
+    icon: RefreshCw,
+  },
+  {
+    title: 'Your choice of desktop',
+    detail: 'Choose GNOME or KDE Plasma. Both include Brave Origin and support apps from Flathub.',
     icon: Monitor,
   },
-  {
-    title: 'An encrypted home for each user',
-    detail: 'Your computer’s security chip (TPM) helps unlock the encrypted system disk at boot. Your account password unlocks your encrypted home at sign-in.',
-    icon: LockKeyhole,
-  },
-  {
-    title: 'bootc system updates',
-    detail: 'By default, MertensiaOS checks daily for signed updates on unmetered connections. Open Mertensia System → OS Updates to manage downloads.',
-    icon: Layers,
-  },
-];
-
-const screenshots = [
-  ['gnome', 'GNOME', 'The Activities overview with the Quiet Bloom wallpaper and app dock.'],
-  ['launcher', 'KDE Plasma', 'The application launcher with Brave Origin, Dolphin and Discover.'],
-  ['installer', 'Installer', 'The welcome screen shared by both desktop editions.'],
-  ['system', 'Mertensia System', 'The OS Updates screen with a restart pending. This preview uses sample data.'],
 ];
 
 const guides = [
@@ -52,7 +39,7 @@ const guides = [
   {
     slug: 'updates',
     title: 'System and app updates',
-    detail: 'Review app permissions, including warnings Discover may omit on Plasma.',
+    detail: 'Manage updates and review Flatpak permissions.',
     icon: Layers,
   },
   {
@@ -90,166 +77,128 @@ export default function Home() {
   const building = source.getPage(['building']);
 
   return (
-    <>
-      <div className="development-notice">
-        <p className="site-width">
-          <TriangleAlert aria-hidden="true" size={18} />
-          <span><strong>Development preview.</strong> <a href="#trying-title">Try it in a virtual machine</a> before installing on hardware.</span>
-        </p>
-      </div>
-      <HomeLayout {...layoutOptions} className="landing">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="site-width hero-inner">
-            <div className="hero-copy">
-              <h1 id="hero-title">Your files, <em>your password.</em></h1>
-              <p className="hero-description">
-                MertensiaOS is a Linux desktop that encrypts each user’s files separately.
-                You choose when to restart for updates. If an update fails to boot,
-                the system can automatically return to the previous version.
-              </p>
-              <div className="hero-actions">
-                <Link href="/docs/" className="button button-primary">
-                  <BookOpen aria-hidden="true" size={19} /> Read the docs
-                </Link>
-                <a href={repository} className="button button-outline">
-                  <CodeXml aria-hidden="true" size={19} /> View source on GitHub
-                </a>
-              </div>
+    <div className="landing">
+      <SiteHeader />
+      <main>
+        <section className="hero" id="overview" aria-labelledby="hero-title">
+          <div className="site-width">
+            <a href="#get-started" className="preview-link">
+              Development preview <ChevronRight aria-hidden="true" size={15} />
+            </a>
+            <h1 id="hero-title">Linux in <em>full bloom.</em></h1>
+            <p>
+              MertensiaOS is an immutable Linux desktop with built-in encryption,
+              automatic rollback, and your choice of GNOME or KDE Plasma.
+            </p>
+            <div className="actions">
+              <a className="button primary" href="#get-started">
+                Get started <ArrowRight aria-hidden="true" size={19} />
+              </a>
+              <Link className="button secondary" href="/docs/">
+                <BookOpen aria-hidden="true" size={19} /> Read the docs
+              </Link>
             </div>
-
-            <figure className="system-diagram">
-              <figcaption>How MertensiaOS is put together</figcaption>
-              <ul role="list">
-                <li>
-                  <AppWindow aria-hidden="true" size={22} />
-                  <strong>Apps</strong>
-                  <span>Install Flatpaks from Flathub.</span>
-                </li>
-                <li>
-                  <LockKeyhole aria-hidden="true" size={22} />
-                  <strong>Personal files</strong>
-                  <span>Each account has its own encrypted home.</span>
-                </li>
-                <li className="system-diagram-base">
-                  <Layers aria-hidden="true" size={22} />
-                  <strong>Read-only base system</strong>
-                  <span>bootc prepares a signed update. You choose when to restart.</span>
-                </li>
-              </ul>
-            </figure>
           </div>
         </section>
 
-        <section className="site-width landing-section" aria-labelledby="features-title">
-          <div className="section-heading">
-            <h2 id="features-title">How MertensiaOS works</h2>
-          </div>
-          <div className="feature-grid">
-            {features.map(({ title, detail, icon: Icon }) => (
-              <article key={title} className="feature-card">
-                <span className="card-icon"><Icon aria-hidden="true" size={23} /></span>
-                <h3>{title}</h3>
+        <section id="features" className="site-width features" aria-label="Features">
+          {features.map(({ title, detail, icon: Icon }) => (
+            <article key={title}>
+              <span className="feature-icon"><Icon aria-hidden="true" size={27} /></span>
+              <div>
+                <h2>{title}</h2>
                 <p>{detail}</p>
-              </article>
-            ))}
-          </div>
-          <p className="foundation">
-            MertensiaOS is an independent distribution built on the Fedora® 45 bootc image.
-            It modifies selected packages and includes third-party software. Neither the Fedora Project
-            nor Red Hat provides, supports or endorses MertensiaOS.
-          </p>
-        </section>
-
-        <section className="site-width landing-section screenshots" aria-labelledby="screens-title">
-          <div className="section-heading">
-            <h2 id="screens-title">Inside the development builds</h2>
-            <Link href="/docs/desktop/" className="text-link">Desktop guide</Link>
-          </div>
-          <div className="screen-grid">
-            {screenshots.map(([file, title, description]) => (
-              <figure key={file}>
-                <a href={`/screenshots/${file}.png`} aria-label={`View full-size ${title} screenshot`}>
-                  <img src={`/screenshots/${file}.png`} loading="lazy" alt={description} />
-                </a>
-                <figcaption><strong>{title}</strong> {description}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
-        <section className="site-width" aria-labelledby="trying-title">
-          <div className="try-panel">
-            <div>
-              <h2 id="trying-title">Release status</h2>
-              <p>
-                MertensiaOS is in development. A signed OS update doesn’t always include a public installer.
-                Check the <Link className="underline" href="/docs/installation/#prepare-the-installation-media">installation guide</Link> for help finding a project ISO, then{' '}
-                <Link className="underline" href="/docs/releases/#verification">verify the signed checksums and ISO</Link> before writing it to USB.
-              </p>
-              <p>
-                Build a development ISO to test the installer in a virtual machine with Secure Boot and a virtual TPM 2.0.
-                Development builds use a local update source.
-              </p>
-              <p>
-                Before installing on hardware, back up your files and choose a dedicated disk.{' '}
-                <strong>The installer erases the entire selected disk.</strong> Save the root recovery key outside the live session.
-              </p>
-              <div className="try-actions">
-                {building && (
-                  <Link href={building.url} className="text-link">
-                    <Hammer aria-hidden="true" size={18} /> Build a desktop ISO
-                  </Link>
-                )}
-                {installation && <Link href={installation.url} className="text-link">Read the installation guide</Link>}
               </div>
+            </article>
+          ))}
+        </section>
+
+        <section className="screens" id="screenshots" aria-labelledby="screens-title">
+          <div className="site-width section">
+            <h2 id="screens-title">Inside MertensiaOS</h2>
+            <Screenshots />
+            <Link href="/docs/desktop/" className="text-link">
+              Explore the desktop guide <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        <section className="site-width section getting-started" id="get-started" aria-labelledby="trying-title">
+          <div>
+            <h2 id="trying-title">Try MertensiaOS</h2>
+            <p>
+              MertensiaOS is in development. Try it in a virtual machine with Secure Boot and a virtual TPM 2.0 first.
+              You can build a development ISO that uses a local update source.
+            </p>
+            <p>
+              Public installers are released separately from OS updates. Check the{' '}
+              <Link href="/docs/installation/#prepare-the-installation-media">installation guide</Link> for availability and{' '}
+              <Link href="/docs/releases/#verification">verify the ISO and signed checksums</Link> before writing to USB.
+            </p>
+            <p>
+              <strong>The installer erases the entire selected disk.</strong> Back up your files, use a dedicated disk,
+              and save the root recovery key outside the live session.
+            </p>
+            <div className="actions">
+              {installation && <Link href={installation.url} className="button primary">
+                Installation guide <ArrowRight aria-hidden="true" size={18} />
+              </Link>}
+              {building && <Link href={building.url} className="button secondary">
+                <Hammer aria-hidden="true" size={17} /> Build an ISO
+              </Link>}
             </div>
-            <div className="requirements">
-              <h3>Full installation requirements</h3>
-              <dl>
-                {requirements.map(([component, value]) => (
-                  <div key={component}><dt>{component}</dt><dd>{value}</dd></div>
-                ))}
-              </dl>
-            </div>
+          </div>
+          <div className="requirements">
+            <h3>System requirements</h3>
+            <dl>
+              {requirements.map(([component, value]) => (
+                <div key={component}><dt>{component}</dt><dd>{value}</dd></div>
+              ))}
+            </dl>
           </div>
         </section>
 
         {availableGuides.length > 0 && (
-          <section className="site-width landing-section" aria-labelledby="guide-title">
+          <section className="site-width section guides" id="guides" aria-labelledby="guide-title">
             <div className="section-heading">
               <h2 id="guide-title">Explore the docs</h2>
-              <Link href="/docs/" className="text-link">All documentation</Link>
+              <Link href="/docs/" className="text-link">All documentation <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
             <div className="guide-grid">
               {availableGuides.map(({ url, title, detail, icon: Icon }) => (
-                <Link key={url} href={url} className="guide-card">
-                  <span className="card-icon"><Icon aria-hidden="true" size={20} /></span>
-                  <h3>{title}</h3>
-                  <p>{detail}</p>
+                <Link key={url} href={url}>
+                  <Icon aria-hidden="true" size={22} />
+                  <div><h3>{title}</h3><p>{detail}</p></div>
+                  <ChevronRight aria-hidden="true" size={18} />
                 </Link>
               ))}
             </div>
           </section>
         )}
-
-        <footer className="site-footer">
-          <div className="site-width footer-inner">
-            <Link href="/" className="brand">
-              <span className="bloom-mark" aria-hidden="true" />MertensiaOS
-            </Link>
-            <nav aria-label="Project links">
-              {discord && <a href={discord}>Discord</a>}
-              <a href={`${repository}/blob/main/SUPPORT.md`}>Support</a>
-              <a href={`${repository}/blob/main/SECURITY.md`}>Security policy</a>
-              <a href={`${repository}/blob/main/LICENSE`}>License</a>
-              <a href={`${repository}/blob/main/THIRD_PARTY.md`}>Third-party notices</a>
-              <a href={`${repository}/issues`}>Report an issue</a>
-              <a href={`${repository}/blob/main/CONTRIBUTING.md`}>Contribute</a>
-            </nav>
-            <small>Fedora is a registered trademark of Red Hat, Inc., or its subsidiaries in the United States and other countries.</small>
-          </div>
-        </footer>
-      </HomeLayout>
-    </>
+      </main>
+      <footer className="site-footer">
+        <div className="site-width footer-inner">
+          <Link href="/" className="brand">
+            <span className="bloom-mark" aria-hidden="true" />MertensiaOS
+          </Link>
+          <nav aria-label="Project links">
+            <a href={repository}>GitHub</a>
+            {discord && <a href={discord}>Discord</a>}
+            <a href={`${repository}/blob/main/SUPPORT.md`}>Support</a>
+            <a href={`${repository}/blob/main/SECURITY.md`}>Security policy</a>
+            <a href={`${repository}/blob/main/LICENSE`}>License</a>
+            <a href={`${repository}/blob/main/THIRD_PARTY.md`}>Third-party notices</a>
+            <a href={`${repository}/issues`}>Report an issue</a>
+            <a href={`${repository}/blob/main/CONTRIBUTING.md`}>Contribute</a>
+          </nav>
+          <small>
+            MertensiaOS is an independent distribution built on the Fedora® 45 bootc image.
+            It modifies selected packages and includes third-party software. Neither the Fedora Project
+            nor Red Hat provides, supports or endorses MertensiaOS.{' '}
+            Fedora is a registered trademark of Red Hat, Inc., or its subsidiaries in the United States and other countries.
+          </small>
+        </div>
+      </footer>
+    </div>
   );
 }

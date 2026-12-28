@@ -6,6 +6,7 @@ import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import remarkStringify from 'remark-stringify';
 import { visit } from 'unist-util-visit';
+import { landscape } from './landscape.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const os = path.resolve(root, process.env.MERTENSIA_OS_PATH ?? '../MertensiaOS');
@@ -111,3 +112,8 @@ await Promise.all(branding.map((asset) => copyFile(
   path.join(os, 'branding', asset),
   path.join(assets, path.basename(asset)),
 )));
+await Promise.all([
+  copyFile(path.join(root, 'node_modules/@fontsource/newsreader/LICENSE'), path.join(assets, 'Newsreader-OFL.txt')),
+  writeFile(path.join(assets, 'dawn.svg'), landscape(false)),
+  writeFile(path.join(assets, 'night.svg'), landscape(true)),
+]);
